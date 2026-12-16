@@ -1,0 +1,60 @@
+office {
+	office_id integer pk
+	office_name varchar(30) unique
+	city varchar(30) def(Kyiv)
+	street varchar(30)
+	building_no integer(3) null
+}
+
+staff {
+	staff_id integer pk
+	user_name varchar(30) unique
+	first_name varchar(30)
+	last_name varchar(30)
+	position varchar(20)
+	hire_date date
+	office_id integer null *> office.office_id
+	manager_id integer null *> staff.staff_id
+	rate float
+	bonus float null
+}
+
+subscriber {
+	subscriber_id integer pk increments
+	first_name varchar(30)
+	last_name varchar(30)
+	gender varchar(1)
+	birth_date date
+	phone_number bigint unique
+	email varchar(50) null unique
+	address varchar(80)
+	discount integer(2) null
+}
+
+tariff {
+	tariff_id integer pk
+	tariff_name varchar(30) unique
+	tariff_type varchar(10)
+	description varchar(150)
+	minutes integer
+	sms integer
+	internet_gb integer
+	monthly_fee float
+}
+
+contract {
+	contract_id bigint pk
+	staff_id integer *> staff.staff_id
+	subscriber_id integer null *> subscriber.subscriber_id
+	payment_type integer
+	contract_moment datetime
+	status varchar(10) def(active)
+}
+
+connection {
+	connection_id integer pk increments
+	tariff_id integer *> tariff.tariff_id
+	contract_id bigint *> contract.contract_id
+	activation_datetime datetime
+	months integer def(1)
+}
