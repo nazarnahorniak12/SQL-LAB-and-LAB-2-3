@@ -1,0 +1,12 @@
+Лаба 2, БД telecom (оператор телекомунікацій)
+Нагорняк Назар
+
+Як відкрити діаграму на app.diagrams.net
+1) Відкрити сайт https://app.diagrams.net/ і вибрати "Device".
+2) File -> Open from -> Device -> Nahorniak_lab2_telecom_ER.drawio
+   (або Extras -> Edit Diagram і вставити весь текст з Nahorniak_lab2_telecom_ER_code.txt).
+3) Діаграма "company" лежить у папці company/ і відкривається так само.
+
+Сутності: office, staff, subscriber, tariff, connection
+(аналоги department, employee, customer, product, orders із БД company).
+Повний аналіз предметної області — у README.md.
